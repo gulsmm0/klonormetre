@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hızlandırılmış Kronometre</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        #time {
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+        /* Dakika çizgisi */
+        
+        #minuteLineContainer {
+            width: 300px;
+            height: 10px;
+            border: 1px solid #000;
+            margin: 0 auto;
+        }
+        
+        #minuteLine {
+            height: 100%;
+            width: 100%;
+            background-color: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="time">00:00:00</div>
+
+    <div id="minuteLineContainer">
+        <div id="minuteLine"></div>
+    </div>
+
+    <script>
+        let seconds = 0;
+        let minutes = 0;
+        let hours = 0;
+
+        const SPEED = 200; // hızlandırma: 1 saniye = 200 ms
+
+        const timeDisplay = document.getElementById("time");
+        const minuteLine = document.getElementById("minuteLine");
+
+        function updateTime() {
+            seconds++;
+
+            // Dakika çizgisini küçült
+            const remaining = 60 - seconds;
+            const percent = (remaining / 60) * 100;
+            minuteLine.style.width = percent + "%";
+
+            if (seconds === 60) {
+                seconds = 0;
+                minutes++;
+
+                // Dakika dolunca çizgiyi sıfırla
+                minuteLine.style.width = "100%";
+            }
+
+            if (minutes === 60) {
+                minutes = 0;
+                hours++;
+            }
+
+            timeDisplay.textContent =
+                String(hours).padStart(2, '0') + ":" +
+                String(minutes).padStart(2, '0') + ":" +
+                String(seconds).padStart(2, '0');
+        }
+
+        // Sayfa açılır açılmaz otomatik başlar
+        setInterval(updateTime, SPEED);
+    </script>
+
+</body>
+
+</html>
